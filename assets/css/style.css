@@ -1,0 +1,1020 @@
+
+/* =========================================
+   1. GLOBAL SETTINGS
+========================================= */
+
+:root {
+    --primary-color: #5b4bdb;
+    --primary-dark: #4536bd;
+    --secondary-color: #f4f3ff;
+
+    --text-color: #24243a;
+    --light-text: #71718a;
+
+    --white: #ffffff;
+    --background-color: #f8f8fc;
+    --border-color: #e8e8ef;
+
+    --success-color: #16865c;
+
+    --shadow: 0 8px 25px rgba(30, 30, 60, 0.08);
+    --border-radius: 12px;
+
+    --container-width: 1200px;
+}
+
+
+/* =========================================
+   2. CSS RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 30px;
+}
+
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--white);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+button,
+input {
+    font: inherit;
+}
+
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+button {
+    cursor: pointer;
+}
+
+
+ul {
+    list-style: none;
+}
+
+
+section {
+    scroll-margin-top: 30px;
+}
+
+
+/* =========================================
+   3. ACCESSIBILITY
+========================================= */
+
+#header .header-search label,
+#newsletter .newsletter-content label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid #a99fff;
+    outline-offset: 3px;
+}
+
+
+body > a:first-child {
+    position: absolute;
+    top: -100px;
+    left: 15px;
+    z-index: 1000;
+    background-color: var(--primary-color);
+    color: var(--white);
+    padding: 10px 15px;
+    border-radius: 6px;
+}
+
+
+body > a:first-child:focus {
+    top: 15px;
+}
+
+
+/* =========================================
+   4. WEBSITE HEADER
+========================================= */
+
+#header {
+    width: 100%;
+    min-height: 85px;
+    padding: 15px 5%;
+
+    display: grid;
+    grid-template-columns: auto 1fr auto auto;
+    align-items: center;
+    gap: 25px;
+
+    background-color: var(--white);
+    border-bottom: 1px solid var(--border-color);
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+
+/* Website Logo */
+
+.logo a {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--primary-color);
+    letter-spacing: -1px;
+}
+
+
+/* Navigation */
+
+#header nav ul {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+}
+
+
+#header nav a {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-color);
+    transition: color 0.3s ease;
+}
+
+
+#header nav a:hover {
+    color: var(--primary-color);
+}
+
+
+/* Search Bar */
+
+.header-search form {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: var(--background-color);
+}
+
+
+.header-search input {
+    width: 180px;
+    padding: 10px;
+    border: none;
+    outline: none;
+    background-color: transparent;
+    font-size: 13px;
+}
+
+
+.header-search button {
+    padding: 10px 14px;
+    background-color: var(--primary-color);
+    color: var(--white);
+    border: none;
+    font-size: 13px;
+    transition: background-color 0.3s ease;
+}
+
+
+.header-search button:hover {
+    background-color: var(--primary-dark);
+}
+
+
+/* Header Actions */
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+
+.header-actions a {
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: color 0.3s ease;
+}
+
+
+.header-actions a:hover {
+    color: var(--primary-color);
+}
+
+
+/* =========================================
+   5. MAIN CONTENT
+========================================= */
+
+main {
+    width: 100%;
+}
+
+
+/* =========================================
+   6. HERO SECTION
+========================================= */
+
+#hero {
+    max-width: var(--container-width);
+    width: 90%;
+    margin: 45px auto;
+
+    min-height: 420px;
+    padding: 45px;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 35px;
+
+    background: linear-gradient(120deg, #f1efff, #f9f7ff);
+    border-radius: 20px;
+}
+
+
+.hero-content > p:first-child {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+
+.hero-content h1 {
+    font-size: clamp(32px, 4vw, 52px);
+    line-height: 1.15;
+    margin-bottom: 20px;
+    font-weight: 800;
+}
+
+
+.hero-content p:nth-of-type(2) {
+    font-size: 16px;
+    color: var(--light-text);
+    max-width: 480px;
+    margin-bottom: 28px;
+}
+
+
+.hero-content > a {
+    display: inline-block;
+    padding: 13px 28px;
+
+    background-color: var(--primary-color);
+    color: var(--white);
+
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+
+    transition: background-color 0.3s ease,
+                transform 0.3s ease;
+}
+
+
+.hero-content > a:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-3px);
+}
+
+
+.hero-image img {
+    width: 100%;
+    height: 310px;
+    object-fit: cover;
+    border-radius: 14px;
+}
+
+
+/* =========================================
+   7. SECTION HEADINGS
+========================================= */
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+
+.section-heading h2 {
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+
+.section-heading p {
+    font-size: 15px;
+    color: var(--light-text);
+}
+
+
+/* =========================================
+   8. CATEGORIES SECTION
+========================================= */
+
+#categories {
+    width: 90%;
+    max-width: var(--container-width);
+    margin: 80px auto;
+}
+
+
+.category-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+
+.category-card {
+    padding: 15px;
+    text-align: center;
+
+    background-color: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+
+    box-shadow: var(--shadow);
+
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+
+.category-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(30, 30, 60, 0.12);
+}
+
+
+.category-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+
+.category-card h3 {
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+
+.category-card a {
+    display: inline-block;
+    color: var(--primary-color);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+
+.category-card a:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================
+   9. FEATURED PRODUCTS SECTION
+========================================= */
+
+#products {
+    width: 90%;
+    max-width: var(--container-width);
+    margin: 80px auto;
+}
+
+
+.product-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+
+.product-card {
+    padding: 15px;
+
+    background-color: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+
+    box-shadow: var(--shadow);
+
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(30, 30, 60, 0.12);
+}
+
+
+.product-card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+
+.product-category {
+    color: var(--light-text);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+
+.product-card h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+
+.product-price {
+    color: var(--primary-color);
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+
+.product-card button {
+    width: 100%;
+    padding: 12px;
+
+    background-color: var(--primary-color);
+    color: var(--white);
+
+    border: none;
+    border-radius: 7px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    transition: background-color 0.3s ease;
+}
+
+
+.product-card button:hover {
+    background-color: var(--primary-dark);
+}
+
+
+/* =========================================
+   10. SHOPPING BENEFITS SECTION
+========================================= */
+
+#benefits {
+    width: 90%;
+    max-width: var(--container-width);
+    margin: 80px auto;
+    padding: 55px 35px;
+
+    background-color: var(--background-color);
+    border-radius: 18px;
+}
+
+
+.benefits-container {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+
+.benefit-card {
+    padding: 25px 18px;
+    background-color: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    text-align: center;
+}
+
+
+.benefit-card h3 {
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+
+.benefit-card p {
+    color: var(--light-text);
+    font-size: 14px;
+}
+
+
+/* =========================================
+   11. NEWSLETTER SECTION
+========================================= */
+
+#newsletter {
+    width: 90%;
+    max-width: var(--container-width);
+    margin: 80px auto;
+
+    padding: 55px 25px;
+
+    text-align: center;
+
+    background-color: var(--secondary-color);
+    border-radius: 18px;
+}
+
+
+.newsletter-content h2 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+
+.newsletter-content p {
+    color: var(--light-text);
+    font-size: 15px;
+    margin-bottom: 25px;
+}
+
+
+.newsletter-content form {
+    display: flex;
+    justify-content: center;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+
+.newsletter-content input {
+    width: 100%;
+    min-width: 0;
+    padding: 14px 15px;
+
+    border: 1px solid var(--border-color);
+    border-radius: 8px 0 0 8px;
+
+    outline: none;
+    background-color: var(--white);
+}
+
+
+.newsletter-content input:focus {
+    border-color: var(--primary-color);
+}
+
+
+.newsletter-content button {
+    padding: 14px 22px;
+
+    background-color: var(--primary-color);
+    color: var(--white);
+
+    border: none;
+    border-radius: 0 8px 8px 0;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    white-space: nowrap;
+
+    transition: background-color 0.3s ease;
+}
+
+
+.newsletter-content button:hover {
+    background-color: var(--primary-dark);
+}
+
+
+/* =========================================
+   12. WEBSITE FOOTER
+========================================= */
+
+#contact {
+    padding: 55px 5% 20px;
+
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 35px;
+
+    background-color: #1e1d32;
+    color: var(--white);
+}
+
+
+#contact h2 {
+    color: var(--white);
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+
+#contact h3 {
+    color: var(--white);
+    font-size: 17px;
+    margin-bottom: 15px;
+}
+
+
+.footer-about p {
+    max-width: 280px;
+    font-size: 14px;
+    color: #c5c4d5;
+}
+
+
+#contact ul li {
+    margin-bottom: 10px;
+}
+
+
+#contact ul a {
+    color: #c5c4d5;
+    font-size: 14px;
+    transition: color 0.3s ease;
+}
+
+
+#contact ul a:hover {
+    color: var(--white);
+}
+
+
+.footer-bottom {
+    grid-column: 1 / -1;
+
+    text-align: center;
+
+    padding-top: 20px;
+    margin-top: 15px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+
+.footer-bottom p {
+    color: #c5c4d5;
+    font-size: 13px;
+}
+
+
+/* =========================================
+   13. TABLET RESPONSIVE DESIGN
+========================================= */
+
+@media screen and (max-width: 1050px) {
+
+    #header {
+        grid-template-columns: 1fr auto;
+        gap: 18px;
+    }
+
+    .logo {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .header-actions {
+        grid-column: 2;
+        grid-row: 1;
+        justify-content: flex-end;
+    }
+
+    #header nav {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+
+    .header-search {
+        grid-column: 1 / -1;
+        grid-row: 3;
+    }
+
+    .header-search form {
+        max-width: 550px;
+        margin: 0 auto;
+    }
+
+    .header-search input {
+        width: 100%;
+    }
+
+    .category-container,
+    .product-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .benefits-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #contact {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* =========================================
+   14. MOBILE RESPONSIVE DESIGN
+========================================= */
+
+@media screen and (max-width: 600px) {
+
+    /* Header */
+
+    #header {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        padding: 15px 5%;
+        gap: 15px;
+    }
+
+    .logo {
+        grid-column: auto;
+        grid-row: auto;
+    }
+
+    .logo a {
+        font-size: 26px;
+    }
+
+    #header nav {
+        grid-column: auto;
+        grid-row: auto;
+        width: 100%;
+    }
+
+    #header nav ul {
+        flex-wrap: wrap;
+        gap: 12px 18px;
+    }
+
+    #header nav a {
+        font-size: 13px;
+    }
+
+    .header-search {
+        grid-column: auto;
+        grid-row: auto;
+        width: 100%;
+    }
+
+    .header-search form {
+        width: 100%;
+    }
+
+    .header-actions {
+        grid-column: auto;
+        grid-row: auto;
+        justify-content: center;
+    }
+
+
+    /* Hero */
+
+    #hero {
+        grid-template-columns: 1fr;
+        padding: 25px;
+        margin: 25px auto;
+        gap: 25px;
+    }
+
+    .hero-content {
+        text-align: center;
+    }
+
+    .hero-content h1 {
+        font-size: 34px;
+    }
+
+    .hero-content p:nth-of-type(2) {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-image img {
+        height: 230px;
+    }
+
+
+    /* Section Headings */
+
+    .section-heading h2 {
+        font-size: 26px;
+    }
+
+
+    /* Categories and Products */
+
+    #categories,
+    #products {
+        margin: 55px auto;
+    }
+
+    .category-container,
+    .product-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .category-card,
+    .product-card {
+        padding: 10px;
+    }
+
+    .category-card img {
+        height: 130px;
+    }
+
+    .category-card h3,
+    .product-card h3 {
+        font-size: 15px;
+    }
+
+    .category-card a {
+        font-size: 12px;
+    }
+
+    .product-price {
+        font-size: 16px;
+    }
+
+    .product-card button {
+        padding: 10px 5px;
+        font-size: 12px;
+    }
+
+
+    /* Benefits */
+
+    #benefits {
+        margin: 55px auto;
+        padding: 35px 15px;
+    }
+
+    .benefits-container {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .benefit-card {
+        padding: 18px 10px;
+    }
+
+    .benefit-card h3 {
+        font-size: 15px;
+    }
+
+    .benefit-card p {
+        font-size: 12px;
+    }
+
+
+    /* Newsletter */
+
+    #newsletter {
+        margin: 55px auto;
+        padding: 35px 15px;
+    }
+
+    .newsletter-content h2 {
+        font-size: 23px;
+    }
+
+    .newsletter-content form {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .newsletter-content input,
+    .newsletter-content button {
+        width: 100%;
+        border-radius: 8px;
+    }
+
+
+    /* Footer */
+
+    #contact {
+        grid-template-columns: 1fr 1fr;
+        gap: 25px 15px;
+        padding: 40px 6% 20px;
+    }
+
+    #contact h2 {
+        font-size: 23px;
+    }
+
+    #contact h3 {
+        font-size: 15px;
+    }
+
+    #contact ul a,
+    .footer-about p {
+        font-size: 12px;
+    }
+
+}
+
+
+/* =========================================
+   15. SMALL MOBILE SCREENS
+========================================= */
+
+@media screen and (max-width: 380px) {
+
+    .category-container,
+    .product-container {
+        grid-template-columns: 1fr;
+    }
+
+    .category-card img {
+        height: 200px;
+    }
+
+    .header-actions {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    #contact {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* =========================================
+   16. REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}

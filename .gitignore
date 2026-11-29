@@ -1,0 +1,20 @@
+
+# Dependencies
+node_modules/
+
+# Environment variables and private information
+.env
+.env.*
+!.env.example
+
+# Build files
+dist/
+build/
+
+# Log files
+*.log
+npm-debug.log*
+
+# Operating system files
+.DS_Store
+Thumbs.db
